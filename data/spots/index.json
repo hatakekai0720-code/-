@@ -1,9 +1,28 @@
 {
  "version": 1,
- "generatedAt": "2026-11-26T09:45:36.495Z",
+ "generatedAt": "2026-11-30T08:24:42.484Z",
  "precache": true,
- "totalBytes": 108010,
- "osmFetched": false,
+ "totalBytes": 941946,
+ "osmFetched": true,
+ "osmFetchedAt": {
+  "北海道": "2026-11-30T04:11:38.945Z",
+  "青森県": "2026-11-30T04:15:07.392Z",
+  "岩手県": "2026-11-30T04:18:28.379Z",
+  "宮城県": "2026-11-30T04:22:05.809Z",
+  "秋田県": "2026-11-30T04:47:27.559Z",
+  "山形県": "2026-11-30T04:50:35.977Z",
+  "福島県": "2026-11-30T04:54:18.253Z",
+  "茨城県": "2026-11-30T04:57:30.045Z",
+  "栃木県": "2026-11-30T05:00:45.378Z",
+  "群馬県": "2026-11-30T05:04:28.856Z",
+  "埼玉県": "2026-11-30T05:08:12.257Z",
+  "千葉県": "2026-11-30T05:15:25.193Z",
+  "東京都": "2026-11-30T05:25:18.369Z",
+  "神奈川県": "2026-11-30T05:35:53.528Z",
+  "石川県": "2026-11-30T06:21:27.113Z",
+  "長野県": "2026-11-30T06:51:15.627Z",
+  "岐阜県": "2026-11-30T07:00:48.928Z"
+ },
  "attribution": [
   "© OpenStreetMap contributors（ODbL 1.0）",
   "文化庁「重要伝統的建造物群保存地区一覧」 https://www.bunka.go.jp/seisaku/bunkazai/shokai/hozonchiku/judenken_ichiran.html",
@@ -14,8 +33,8 @@
   {
    "id": "shrine",
    "file": "shrine.json",
-   "bytes": 39708,
-   "sha256": "4936379b4c3ccafa66aba49f613cd4e18a1e664e59fcf954e31c2de0b71ee82c",
+   "bytes": 39744,
+   "sha256": "086a5ae4ee287fbc299f1800ff6baf4a821aa663b52bc94c33e84946a53fbdb9",
    "count": 107
   },
   {
@@ -31,6 +50,76 @@
    "bytes": 12397,
    "sha256": "371a61ac086b69498b118e801c303ca59a96fea5a741c17ca2ed6f6dc8acabcf",
    "count": 35
+  },
+  {
+   "id": "castle",
+   "file": "castle.json",
+   "bytes": 60810,
+   "sha256": "45189ae1983ae659b1f2353350b470373c156bf56a4d01141575561d3fe6495d",
+   "count": 231
+  },
+  {
+   "id": "lighthouse",
+   "file": "lighthouse.json",
+   "bytes": 47807,
+   "sha256": "40fa9c0fe545f0574fc34b00cda904335fead92f7e8cf0ba10386c4066025554",
+   "count": 175
+  },
+  {
+   "id": "waterfall",
+   "file": "waterfall.json",
+   "bytes": 155435,
+   "sha256": "fe8a4a53b71f3ea83940b2b194e0a2dffdd1aa885052ddb317c65e92463c214e",
+   "count": 593
+  },
+  {
+   "id": "zoo",
+   "file": "zoo.json",
+   "bytes": 36436,
+   "sha256": "90e223b1999a14c7e689fb60447bcda95a495887d8a7a63ffd8cdc853c34027d",
+   "count": 134
+  },
+  {
+   "id": "aquarium",
+   "file": "aquarium.json",
+   "bytes": 13914,
+   "sha256": "2d95e49cffc7fd00526a287e25602698ad0281f598af4f6753aad8a324139bf0",
+   "count": 48
+  },
+  {
+   "id": "botanical",
+   "file": "botanical.json",
+   "bytes": 24495,
+   "sha256": "70efe45a9337a6000f32a7d18333574da676df083c27adc9b69946cdde660c35",
+   "count": 89
+  },
+  {
+   "id": "onsen",
+   "file": "onsen.json",
+   "bytes": 7836,
+   "sha256": "90a9cdfeab977af6cbe072923810f739cda6868d7ba20f3e8b2612d3aa9985b8",
+   "count": 30
+  },
+  {
+   "id": "observatory",
+   "file": "observatory.json",
+   "bytes": 115355,
+   "sha256": "15c369e539532f1039881c29d040783dee88ce0cd16fa17165cd38de523501af",
+   "count": 424
+  },
+  {
+   "id": "beach",
+   "file": "beach.json",
+   "bytes": 39100,
+   "sha256": "379c7fba20bf00884e1885ab2a93d0ae837ea65976d7a357ff1e68f804c12b8b",
+   "count": 152
+  },
+  {
+   "id": "viewpoint",
+   "file": "viewpoint.json",
+   "bytes": 332712,
+   "sha256": "912a3e71acfcf37698649015184a957bc424edb59c8169c1b253a6ca3fe49cab",
+   "count": 1242
   }
  ]
 }
