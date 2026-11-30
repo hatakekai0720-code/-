@@ -2,6 +2,8 @@
 // ・1 回の問い合わせ（overpassOnce）は、時間切れ（REQUEST_TIMEOUT_MS）で打ち切る。混雑（429 / 502 / 503 / 504）・通信エラー・時間切れはやり直せる
 // ・withRetry: 失敗したら待って最大 retries 回やり直す。待ち時間は 1 回目 wait、2 回目 wait×2、3 回目 wait×4
 // ・やり直しのたびに問い合わせ先（ENDPOINTS）を交互に変える
+// ・送信は node:https（Node の fetch は応答ヘッダーを 300 秒で打ち切る（UND_ERR_HEADERS_TIMEOUT）ため、
+//   数分かかる都道府県単位のクエリが必ず失敗していた。自前の REQUEST_TIMEOUT_MS だけで打ち切る）
 // ・環境変数 OVERPASS_WAIT_MS で最初の待ち時間を変えられる（既定 30 秒。動作確認用）
 
 export const ENDPOINTS = [process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
@@ -9,12 +11,37 @@ export const REQUEST_TIMEOUT_MS = 11 * 60 * 1000; // クエリの [timeout:600] 
 export const RETRYABLE_STATUS = [429, 502, 503, 504];
 const sleepReal = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * fetch と同じ形（url, { method, headers, body, signal }）→ { ok, status, json() } の POST。
+ * node:http(s) を使い、応答ヘッダー・本文の待ち時間に上限を付けない（打ち切りは signal だけ）
+ */
+export async function httpPost(url, { method = 'POST', headers = {}, body = '', signal } = {}) {
+  const { request } = await import(url.startsWith('https:') ? 'node:https' : 'node:http');
+  return new Promise((resolve, reject) => {
+    const req = request(url, { method, headers: { ...headers, 'content-length': Buffer.byteLength(body) } }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, json: async () => JSON.parse(text) });
+      });
+      res.on('error', reject);
+    });
+    req.setTimeout(0); // ソケットの無通信タイムアウトも使わない（Overpass は結果ができるまで何も送らない）
+    const onAbort = () => req.destroy(signal.reason ?? Object.assign(new Error('aborted'), { name: 'AbortError' }));
+    if (signal) { if (signal.aborted) return onAbort(); signal.addEventListener('abort', onAbort, { once: true }); }
+    req.on('error', reject);
+    req.on('close', () => signal?.removeEventListener('abort', onAbort));
+    req.end(body);
+  });
+}
+
 export class OverpassError extends Error {
   constructor(message, retryable) { super(message); this.retryable = retryable; }
 }
 
 /** 1 回だけ問い合わせる。失敗は OverpassError（retryable: やり直す価値があるか） */
-export async function overpassOnce(query, { endpoint = ENDPOINTS[0], ua = 'xt3cine-spots/1.0', timeoutMs = REQUEST_TIMEOUT_MS, fetchImpl = fetch } = {}) {
+export async function overpassOnce(query, { endpoint = ENDPOINTS[0], ua = 'xt3cine-spots/1.0', timeoutMs = REQUEST_TIMEOUT_MS, fetchImpl = httpPost } = {}) {
   let res;
   try {
     res = await fetchImpl(endpoint, {
@@ -58,6 +85,15 @@ export const overpass = (query, opt = {}) => withRetry(
   (attempt) => overpassOnce(query, { ...opt, endpoint: ENDPOINTS[attempt % ENDPOINTS.length] }),
   { retries: opt.retries ?? 3, wait: opt.wait ?? (Number(process.env.OVERPASS_WAIT_MS) || 30000), sleep: opt.sleep, onRetry: opt.onRetry },
 );
+
+/**
+ * 都道府県を取る順番: 前回取れた日時（fetchedAt[都道府県] = ISO 文字列）が古い順、まだ取れていないものが先。
+ * 1 回の実行で時間の上限までに全部取れなくても、次の実行は続き（古いもの）から取る
+ */
+export function fetchOrder(prefs, fetchedAt = {}) {
+  const at = (p) => (typeof fetchedAt?.[p] === 'string' ? fetchedAt[p] : '');
+  return prefs.map((pref, i) => ({ pref, i })).sort((a, b) => at(a.pref).localeCompare(at(b.pref)) || a.i - b.i);
+}
 
 /** 取得できなかった都道府県の一覧（Markdown。GitHub Actions の Summary と report.md 用） */
 export function failedPrefsMarkdown(failed) {

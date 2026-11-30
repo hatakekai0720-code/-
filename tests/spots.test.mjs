@@ -8,7 +8,8 @@ import {
 } from '../js/spots.js';
 import { validateRecipe } from '../js/xt3.js';
 import { classify, excluded, scoreCandidate } from '../scripts/spots-osm.mjs';
-import { withRetry, overpassOnce, overpass, failedPrefsMarkdown, OverpassError, ENDPOINTS } from '../scripts/overpass.mjs';
+import { withRetry, overpassOnce, overpass, failedPrefsMarkdown, OverpassError, ENDPOINTS, httpPost, fetchOrder } from '../scripts/overpass.mjs';
+import http from 'node:http';
 
 let count = 0;
 const test = (name, fn) => { fn(); count++; console.log('ok  ', name); };
@@ -330,6 +331,37 @@ test('神社仏閣: 約 100 件・都道府県の偏りが大きすぎない', (
     assert.match(md, /取得できなかった都道府県（2 件）/);
     assert.match(md, /\| 北海道 \| JP-01 \| 4 \| 120 \| overpass-api\.de: HTTP 504 \\\| x \|/);
     assert.match(md, /\| 東京都 \| JP-13 \| 4 \| 0 \| 時間切れ \|/);
+  });
+  await check('送信: node:http で POST し、応答が遅くても待つ・signal の時間切れで打ち切る・HTTP のエラーはそのまま返す', async () => {
+    const server = http.createServer((req, res) => {
+      let body = '';
+      req.on('data', (c) => { body += c; });
+      req.on('end', () => {
+        const delay = req.url === '/slow' ? 1200 : req.url === '/hang' ? 60000 : 0;
+        setTimeout(() => {
+          if (res.destroyed) return;
+          if (req.url === '/504') { res.writeHead(504); res.end('busy'); return; }
+          res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ elements: [{ body, ua: req.headers['user-agent'] }] }));
+        }, delay);
+      });
+    });
+    await new Promise((r) => server.listen(0, r));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    try {
+      const els = await overpassOnce('node(1);out;', { endpoint: `${base}/slow`, ua: 'test-ua', timeoutMs: 5000 });
+      assert.equal(els[0].body, `data=${encodeURIComponent('node(1);out;')}`);
+      assert.equal(els[0].ua, 'test-ua');
+      await assert.rejects(overpassOnce('q', { endpoint: `${base}/hang`, timeoutMs: 300 }), (e) => e.retryable === true && e.message.includes('時間切れ'));
+      await assert.rejects(overpassOnce('q', { endpoint: `${base}/504`, timeoutMs: 5000 }), (e) => e.retryable === true && e.message.includes('504'));
+      const r = await httpPost(`${base}/504`, { body: 'x' });
+      assert.equal(r.ok, false); assert.equal(r.status, 504);
+    } finally { server.closeAllConnections?.(); server.close(); }
+  });
+  await check('順番: 前回取れた日時が古い都道府県から（まだ取れていないものが先、同じなら北から）', async () => {
+    const order = fetchOrder(['北海道', '青森県', '岩手県', '宮城県'], { 北海道: '2026-11-27T10:07:00Z', 青森県: '2026-11-27T10:11:00Z', 宮城県: '2026-10-01T00:00:00Z' });
+    assert.deepEqual(order.map((x) => x.pref), ['岩手県', '宮城県', '北海道', '青森県']);
+    assert.deepEqual(order.map((x) => x.i), [2, 3, 0, 1]);
+    assert.deepEqual(fetchOrder(['北海道', '青森県'], null).map((x) => x.i), [0, 1]);
   });
   for (const [name, err] of results) { if (err) throw err; test(name, () => {}); }
 }

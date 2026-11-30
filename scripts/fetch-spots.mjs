@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { haversine } from '../js/geo.js';
 import { PREFS, dedupeSpots, validateAll, inJapan, PRECACHE_LIMIT, SOURCE_LABELS } from '../js/spots.js';
 import { classify, excluded, scoreCandidate, NAMED } from './spots-osm.mjs';
-import { overpass as overpassRetry, failedPrefsMarkdown } from './overpass.mjs';
+import { overpass as overpassRetry, failedPrefsMarkdown, fetchOrder } from './overpass.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const OUT = new URL('data/spots/', ROOT);
@@ -23,7 +23,7 @@ const OFFLINE = process.argv.includes('--offline');
 const UA = `xt3cine-spots/1.0 (GitHub Actions${process.env.CONTACT ? `; ${process.env.CONTACT}` : ''})`;
 // 都道府県ごとの取得にかける時間の上限（分）。超えたら残りの都道府県は取らずに前回のデータを残す
 // （Overpass が止まっていても、ワークフローのステップの timeout-minutes より先に終わって Summary を出すため）
-const BUDGET_MS = (Number(process.env.FETCH_BUDGET_MIN) || 110) * 60 * 1000;
+const BUDGET_MS = (Number(process.env.FETCH_BUDGET_MIN) || 240) * 60 * 1000;
 const OSM_CATS = ['zoo', 'aquarium', 'botanical', 'observatory', 'viewpoint', 'lighthouse', 'castle', 'waterfall', 'beach', 'onsen'];
 
 const categories = JSON.parse(readFileSync(new URL('data/spot-categories.json', ROOT), 'utf8')).categories;
@@ -37,6 +37,10 @@ const overpass = (query, opt = {}) => overpassRetry(query, {
   ua: UA, ...opt,
   onRetry: (err, n, ms) => log(`  ${opt.label ?? ''}失敗（${err.message}）→ ${Math.round(ms / 1000)} 秒待ってやり直し ${n}/${opt.retries ?? 3}`),
 });
+/** 前回の index.json の osmFetchedAt（都道府県 → OpenStreetMap から最後に取れた日時） */
+function previousFetchedAt() {
+  try { const at = JSON.parse(readFileSync(new URL('index.json', OUT), 'utf8')).osmFetchedAt; return at && typeof at === 'object' ? at : {}; } catch { return {}; }
+}
 /** 既存データのうち、OpenStreetMap 由来のスポット（取得できなかった都道府県は前回の分を残す） */
 function previousOsm() {
   const spots = [];
@@ -58,21 +62,24 @@ async function fetchOsm() {
   const failed = [];
   const prev = previousOsm();
   const deadline = Date.now() + BUDGET_MS;
+  const fetchedAt = { ...previousFetchedAt() };
+  // （クエリは、名前の正規表現より索引の効くタグの条件を先に書く）
   const keepPrevious = (i, iso, attempts, error) => {
     const kept = prev.filter((s) => s.pref === PREFS[i]);
     out.push(...kept);
     failed.push({ iso, pref: PREFS[i], attempts, kept: kept.length, error });
     log(`${iso} ${PREFS[i]}: 取得できません（${error}）。前回のデータ ${kept.length} 件を残します`);
   };
-  for (let i = 0; i < PREFS.length; i++) {
+  // 前回取れた日時が古い都道府県から取る（時間の上限で途中までしか取れなくても、次回は続きから）
+  for (const { i } of fetchOrder(PREFS, fetchedAt)) {
     const iso = `JP-${String(i + 1).padStart(2, '0')}`;
     const q = `[out:json][timeout:600];
 area["ISO3166-2"="${iso}"]["admin_level"="4"]->.a;
 (
   nwr["tourism"~"^(zoo|aquarium)$"](area.a);
   nwr["leisure"="garden"]["garden:type"="botanical"](area.a);
-  nwr["name"~"植物園"]["leisure"~"^(garden|park)$"](area.a);
-  nwr["name"~"植物園"]["tourism"~"^(attraction|museum)$"](area.a);
+  nwr["leisure"~"^(garden|park)$"]["name"~"植物園"](area.a);
+  nwr["tourism"~"^(attraction|museum)$"]["name"~"植物園"](area.a);
   nwr["tourism"="viewpoint"]["name"](area.a);
   nwr["man_made"="tower"]["tower:type"="observation"]["name"](area.a);
   nwr["man_made"="lighthouse"]["name"](area.a);
@@ -107,10 +114,12 @@ out center tags;`;
         n++;
       }
     }
+    fetchedAt[PREFS[i]] = new Date().toISOString();
     log(`${iso} ${PREFS[i]}: ${els.length} 件取得 → ${n} 件`);
     await sleep(2000);
   }
-  return { spots: out, skipped, failed };
+  failed.sort((a, b) => a.iso.localeCompare(b.iso));
+  return { spots: out, skipped, failed, fetchedAt };
 }
 
 /* ---- B・C. リストと OSM の照合 ---- */
@@ -164,7 +173,7 @@ let osm;
 if (OFFLINE) {
   // 既存の OSM 由来データをそのまま使う
   const spots = previousOsm();
-  osm = { spots, skipped: {}, failed: [], offline: true };
+  osm = { spots, skipped: {}, failed: [], offline: true, fetchedAt: previousFetchedAt() };
   log(`オフライン: OpenStreetMap 由来の既存データ ${spots.length} 件を使います`);
 } else {
   osm = await fetchOsm();
@@ -200,6 +209,8 @@ const totalBytes = files.reduce((s, f) => s + f.bytes, 0);
 const index = {
   version: 1, generatedAt: new Date().toISOString(), precache: totalBytes <= PRECACHE_LIMIT, totalBytes,
   osmFetched: !osm.offline,
+  // 都道府県ごとに OpenStreetMap から最後に取れた日時（次回はこれが古い順に取る）
+  osmFetchedAt: Object.fromEntries(PREFS.filter((p) => osm.fetchedAt[p]).map((p) => [p, osm.fetchedAt[p]])),
   attribution: ['© OpenStreetMap contributors（ODbL 1.0）', ...lists.map((l) => `${l.list.listName} ${l.list.listUrl}`)],
   files,
 };

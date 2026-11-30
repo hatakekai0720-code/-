@@ -6,6 +6,8 @@
 #   （scripts/fetch-spots.mjs。元のリストは scripts/spot-lists/）
 # ・検証（scripts/validate-spots.mjs）に通らなければコミットしない。件数・照合できなかったもの・合計サイズは Summary に出る
 # ・Overpass は都道府県ごとに、失敗したら待って最大 3 回やり直す。それでも取れなかった都道府県は前回のデータを残し、Summary に一覧で出す
+# ・1 都道府県のクエリに数分かかるため、1 回の実行で全部取れないことがある。前回取れた日時（index.json の osmFetchedAt）が古い順に取り、
+#   取れなかった分は次の実行（手動か毎月の定期実行）で続きから取る
 # ・checkout は sparse-checkout で必要なものだけ取る（data/streets/ の街路地図 約 250MB・data/photos/ の写真は取らない。
 #   全部取ると時間がかかり「The operation was canceled.」で止まることがあった）。必要なもの:
 #     scripts/（fetch-spots.mjs・overpass.mjs・spots-osm.mjs・validate-spots.mjs・spot-lists/）
@@ -29,7 +31,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350 # GitHub Actions の上限は 360 分
     steps:
       - uses: actions/checkout@v4
         timeout-minutes: 10
@@ -60,9 +62,9 @@ jobs:
           node-version: '22'
 
       - name: 取得・照合・重複のまとめ（scripts/fetch-spots.mjs）
-        # 都道府県ごとのやり直し（最大 3 回）を含めた上限。取得は FETCH_BUDGET_MIN（110 分）で打ち切り、残りは前回のデータのまま進むので、
-        # ここで止まるのは照合（B・C）まで長引いたときだけ
-        timeout-minutes: 150
+        # 都道府県ごとのやり直し（最大 3 回）を含めた上限。取得は FETCH_BUDGET_MIN（240 分）で打ち切り、残りは前回のデータのまま進む。
+        # 都道府県は前回取れた日時が古い順に取るので、1 回で全部取れなくても次の実行で続きから取る
+        timeout-minutes: 320
         env:
           # 任意: Overpass API に名乗る連絡先（リポジトリの Settings → Variables で OVERPASS_CONTACT を設定。未設定でも動く）
           CONTACT: ${{ vars.OVERPASS_CONTACT }}
