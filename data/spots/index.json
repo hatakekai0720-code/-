@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T13:54:39.939Z",
+ "generatedAt": "2026-12-03T04:54:05.458Z",
  "precache": true,
- "totalBytes": 1130942,
+ "totalBytes": 1628441,
  "osmFetched": true,
  "osmFetchedAt": {
   "北海道": "2026-11-30T04:11:38.945Z",
@@ -26,8 +26,23 @@
   "山梨県": "2026-11-30T10:07:47.093Z",
   "長野県": "2026-11-30T06:51:15.627Z",
   "岐阜県": "2026-11-30T07:00:48.928Z",
+  "静岡県": "2026-12-03T00:42:27.604Z",
+  "愛知県": "2026-12-03T00:46:09.493Z",
+  "三重県": "2026-12-03T00:49:44.208Z",
+  "滋賀県": "2026-12-03T00:53:06.184Z",
   "京都府": "2026-11-30T11:39:25.273Z",
-  "岡山県": "2026-11-30T13:27:51.203Z"
+  "大阪府": "2026-12-03T00:56:43.799Z",
+  "兵庫県": "2026-12-03T01:07:50.945Z",
+  "奈良県": "2026-12-03T01:11:22.297Z",
+  "和歌山県": "2026-12-03T01:15:07.610Z",
+  "鳥取県": "2026-12-03T01:22:23.401Z",
+  "島根県": "2026-12-03T01:29:49.119Z",
+  "岡山県": "2026-11-30T13:27:51.203Z",
+  "山口県": "2026-12-03T02:05:01.274Z",
+  "徳島県": "2026-12-03T02:16:40.493Z",
+  "香川県": "2026-12-03T02:32:51.693Z",
+  "福岡県": "2026-12-03T03:10:40.764Z",
+  "熊本県": "2026-12-03T03:54:08.718Z"
  },
  "attribution": [
   "© OpenStreetMap contributors（ODbL 1.0）",
@@ -39,15 +54,15 @@
   {
    "id": "shrine",
    "file": "shrine.json",
-   "bytes": 39744,
-   "sha256": "613cac0a549613b931be0daef40365246bab8195fcfe88c9f59c04ceeb5e5378",
+   "bytes": 39782,
+   "sha256": "8a1fc865d59b05e3cd33c65715246692bcd7701a8d98e151b617ea2f4d41f131",
    "count": 107
   },
   {
    "id": "townscape",
    "file": "townscape.json",
-   "bytes": 56032,
-   "sha256": "14e5fff13dea5bd4662facf73c5f3ea1621370b984c48eac4cc157a14d44f41e",
+   "bytes": 55905,
+   "sha256": "93e8559e9be8d3bd47c7e72cb289f6dcd6b552cf91017fa4145c558646e30a3a",
    "count": 124
   },
   {
@@ -60,72 +75,72 @@
   {
    "id": "castle",
    "file": "castle.json",
-   "bytes": 92246,
-   "sha256": "03137d1a149a37e8b144ef6903bf14771ea1efe533c660e71bf2b80190ba4d76",
-   "count": 351
+   "bytes": 151226,
+   "sha256": "430566892476d3b3f01c0bba85b685716bce294ddda5075c8c0c901cd7076e14",
+   "count": 576
   },
   {
    "id": "lighthouse",
    "file": "lighthouse.json",
-   "bytes": 55757,
-   "sha256": "0c66c2f5084ce2db9440962da83f384c567450426ae70856bb7d8654cfc15e37",
-   "count": 205
+   "bytes": 93459,
+   "sha256": "0a7e07aa692ad9cf4a8ff86df52bca9abc654b0c12fa3983ab97a7f8041587da",
+   "count": 344
   },
   {
    "id": "waterfall",
    "file": "waterfall.json",
-   "bytes": 197440,
-   "sha256": "2a76a0cb057634fb393af471089b74c7a4081a66eecf09f1be69ccd438964c26",
-   "count": 755
+   "bytes": 256617,
+   "sha256": "4d84ea9cb4ae696c85e295f05b042fa9f97837c157ecda4642c05e884e7764fb",
+   "count": 981
   },
   {
    "id": "zoo",
    "file": "zoo.json",
-   "bytes": 42443,
-   "sha256": "9048603a2330eaa8d69d11ed6130e50db14ab71476e07bde5cc1df3efbee3df7",
-   "count": 156
+   "bytes": 67182,
+   "sha256": "416627611d4843b7f47bae6b06b265821479c7a39508cd7751f75622363a1e5c",
+   "count": 247
   },
   {
    "id": "aquarium",
    "file": "aquarium.json",
-   "bytes": 17427,
-   "sha256": "a3033f37130318d64c668759afa4c584188199d91b4f9dc30051d8ee1de81639",
-   "count": 60
+   "bytes": 28572,
+   "sha256": "ceda7b7eae93312edfde610f89b003738a8c428be939febc31253b63bf416dfe",
+   "count": 99
   },
   {
    "id": "botanical",
    "file": "botanical.json",
-   "bytes": 31422,
-   "sha256": "006a0fa2a69cd309ef318fa14942a75d3d2411c32bd2c69192551dda22b7f2fa",
-   "count": 114
+   "bytes": 43014,
+   "sha256": "63853b64eb6020d6abbb67e15fc96230c847396a770ef9d73708af198ada0936",
+   "count": 157
   },
   {
    "id": "onsen",
    "file": "onsen.json",
-   "bytes": 12184,
-   "sha256": "8e75f11ad6bb6673fe33d022333cff4612a095d3f3f7987a064b34315b13ae01",
-   "count": 47
+   "bytes": 15114,
+   "sha256": "5e9df4aeecbb383f35b540d245a13a49d188a267af88f8de4cb29974062a0c17",
+   "count": 58
   },
   {
    "id": "observatory",
    "file": "observatory.json",
-   "bytes": 139695,
-   "sha256": "dc4f2f9c9dea6b2bcbcdec0002cc3d4320c950cb7c4f42282c06810e9a6cadbd",
-   "count": 514
+   "bytes": 197048,
+   "sha256": "94331cd1309c2f81546d9ad50f9d8a9b823aab4171e3cede88b308d96977c9ab",
+   "count": 726
   },
   {
    "id": "beach",
    "file": "beach.json",
-   "bytes": 49288,
-   "sha256": "e99200d878adeb225f5ad48b083a2bfe510feca275722911d69d2ac6748058c9",
-   "count": 191
+   "bytes": 108512,
+   "sha256": "b0d33e587399bcccd0da24f3841399ac2fbeba57afbf3e4a7479b05610a245a5",
+   "count": 418
   },
   {
    "id": "viewpoint",
    "file": "viewpoint.json",
-   "bytes": 384867,
-   "sha256": "23c920d47bfd49968a6b89430183978cccad59f52b520fbe473e130e306471da",
-   "count": 1437
+   "bytes": 559613,
+   "sha256": "b3bc0bb5cccf2a2b516115c9655074197424d50a30261fcbc589862172e0633e",
+   "count": 2092
   }
  ]
 }
