@@ -1,73 +1,74 @@
 # 撮影スポットのデータ（自動生成の報告）
 
-生成: 2026-12-03T04:54:05.458Z
+生成: 2026-12-03T23:49:28.536Z
 
-合計 **5964 件・1.55 MB**（5MB 以下なので Service Worker でプリキャッシュ）
+合計 **6427 件・1.67 MB**（5MB 以下なので Service Worker でプリキャッシュ）
 
 | カテゴリ | 件数 | MB |
 |---|---:|---:|
 | 神社仏閣 | 107 | 0.04 |
 | 古い町並み | 124 | 0.05 |
 | 棚田 | 35 | 0.01 |
-| 城・城跡 | 576 | 0.14 |
-| 灯台 | 344 | 0.09 |
-| 滝 | 981 | 0.24 |
-| 動物園 | 247 | 0.06 |
-| 水族館 | 99 | 0.03 |
-| 植物園 | 157 | 0.04 |
-| 温泉街 | 58 | 0.01 |
-| 展望台 | 726 | 0.19 |
-| 砂浜・海岸 | 418 | 0.10 |
-| 絶景 | 2092 | 0.53 |
+| 城・城跡 | 698 | 0.17 |
+| 灯台 | 400 | 0.10 |
+| 滝 | 1036 | 0.26 |
+| 動物園 | 260 | 0.07 |
+| 水族館 | 106 | 0.03 |
+| 植物園 | 162 | 0.04 |
+| 温泉街 | 57 | 0.01 |
+| 展望台 | 760 | 0.20 |
+| 砂浜・海岸 | 498 | 0.12 |
+| 絶景 | 2184 | 0.56 |
 
-## OpenStreetMap から取得できなかった都道府県（32 件）
+## OpenStreetMap から取得できなかった都道府県（33 件）
 
 やり直しても取得できなかった（試した回数 0 は、時間の上限に達したため取得しなかった）ため、この都道府県の OpenStreetMap 由来のスポットは前回のデータのまま。次回の実行で取り直す。
 
 | 都道府県 | ISO | 試した回数 | 前回のデータから残した件数 | 最後のエラー |
 |---|---|---:|---:|---|
-| 北海道 | JP-01 | 0 | 536 | 時間の上限（240 分）に達したため取得しなかった |
-| 青森県 | JP-02 | 0 | 105 | 時間の上限（240 分）に達したため取得しなかった |
-| 岩手県 | JP-03 | 0 | 94 | 時間の上限（240 分）に達したため取得しなかった |
-| 宮城県 | JP-04 | 0 | 462 | 時間の上限（240 分）に達したため取得しなかった |
-| 秋田県 | JP-05 | 0 | 0 | 時間の上限（240 分）に達したため取得しなかった |
-| 山形県 | JP-06 | 0 | 128 | 時間の上限（240 分）に達したため取得しなかった |
-| 福島県 | JP-07 | 0 | 127 | 時間の上限（240 分）に達したため取得しなかった |
-| 茨城県 | JP-08 | 0 | 93 | 時間の上限（240 分）に達したため取得しなかった |
-| 栃木県 | JP-09 | 0 | 115 | 時間の上限（240 分）に達したため取得しなかった |
-| 群馬県 | JP-10 | 0 | 100 | 時間の上限（240 分）に達したため取得しなかった |
-| 埼玉県 | JP-11 | 0 | 144 | 時間の上限（240 分）に達したため取得しなかった |
-| 千葉県 | JP-12 | 0 | 147 | 時間の上限（240 分）に達したため取得しなかった |
-| 東京都 | JP-13 | 0 | 363 | 時間の上限（240 分）に達したため取得しなかった |
-| 神奈川県 | JP-14 | 0 | 262 | 時間の上限（240 分）に達したため取得しなかった |
-| 新潟県 | JP-15 | 0 | 152 | 時間の上限（240 分）に達したため取得しなかった |
-| 富山県 | JP-16 | 0 | 63 | 時間の上限（240 分）に達したため取得しなかった |
-| 石川県 | JP-17 | 0 | 0 | 時間の上限（240 分）に達したため取得しなかった |
-| 福井県 | JP-18 | 0 | 45 | 時間の上限（240 分）に達したため取得しなかった |
-| 山梨県 | JP-19 | 0 | 93 | 時間の上限（240 分）に達したため取得しなかった |
-| 長野県 | JP-20 | 0 | 330 | 時間の上限（240 分）に達したため取得しなかった |
-| 岐阜県 | JP-21 | 0 | 112 | 時間の上限（240 分）に達したため取得しなかった |
-| 京都府 | JP-26 | 0 | 224 | 時間の上限（240 分）に達したため取得しなかった |
-| 岡山県 | JP-33 | 0 | 135 | 時間の上限（240 分）に達したため取得しなかった |
-| 広島県 | JP-34 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 504 |
-| 愛媛県 | JP-38 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 660 秒で時間切れ |
-| 高知県 | JP-39 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 504 |
-| 佐賀県 | JP-41 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 502 |
-| 長崎県 | JP-42 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 504 |
-| 大分県 | JP-44 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 504 |
-| 宮崎県 | JP-45 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 504 |
-| 鹿児島県 | JP-46 | 4 | 0 | https://overpass.private.coffee/api/interpreter: HTTP 504 |
-| 沖縄県 | JP-47 | 0 | 0 | 時間の上限（240 分）に達したため取得しなかった |
+| 青森県 | JP-02 | 4 | 105 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 宮城県 | JP-04 | 4 | 462 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 秋田県 | JP-05 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 山形県 | JP-06 | 4 | 128 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 福島県 | JP-07 | 4 | 127 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 栃木県 | JP-09 | 4 | 115 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 群馬県 | JP-10 | 4 | 100 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 埼玉県 | JP-11 | 4 | 144 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 東京都 | JP-13 | 4 | 363 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 神奈川県 | JP-14 | 4 | 261 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 新潟県 | JP-15 | 4 | 152 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 富山県 | JP-16 | 4 | 63 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 石川県 | JP-17 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 福井県 | JP-18 | 4 | 45 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 山梨県 | JP-19 | 4 | 93 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 長野県 | JP-20 | 4 | 330 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 静岡県 | JP-22 | 4 | 310 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 愛知県 | JP-23 | 4 | 210 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 三重県 | JP-24 | 4 | 102 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 滋賀県 | JP-25 | 4 | 127 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 京都府 | JP-26 | 4 | 223 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 兵庫県 | JP-28 | 4 | 260 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 鳥取県 | JP-31 | 4 | 56 | https://overpass.private.coffee/api/interpreter: HTTP 502 |
+| 島根県 | JP-32 | 4 | 48 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 徳島県 | JP-36 | 4 | 68 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 香川県 | JP-37 | 4 | 63 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 愛媛県 | JP-38 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 高知県 | JP-39 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 福岡県 | JP-40 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 佐賀県 | JP-41 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 長崎県 | JP-42 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 熊本県 | JP-43 | 4 | 112 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
+| 沖縄県 | JP-47 | 4 | 0 | https://overpass.private.coffee/api/interpreter: 応答が JSON ではありません |
 
-重複としてまとめた件数: 71
-除外した件数: 名前なし 36 / 廃止 5 / 廃墟・立入禁止 1 / 立入禁止・私有地 4
+重複としてまとめた件数: 86
+除外した件数: 名前なし 24 / 廃止 2 / 立入禁止・私有地 7
 
 ## 温泉街の判定
 
 OpenStreetMap の `place=village|town|hamlet|suburb|quarter|neighbourhood|locality` のうち、名前が「〜温泉」「〜温泉郷」「〜温泉街」で終わるもの。
 温泉施設（`amenity=public_bath` など）は温泉街に数えない。重要伝統的建造物群保存地区から 600m 以内のものは町並みにまとめる。
 
-## OpenStreetMap と照合できなかったもの（266 件。概略座標のまま verified: false）
+## OpenStreetMap と照合できなかったもの（265 件。概略座標のまま verified: false）
 
 | リスト | ID | 名前 | 都道府県 | 市区町村 |
 |---|---|---|---|---|
@@ -75,7 +76,6 @@ OpenStreetMap の `place=village|town|hamlet|suburb|quarter|neighbourhood|locali
 | 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-002 | 弘前市仲町 | 青森県 | 弘前市 |
 | 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-003 | 黒石市中町 | 青森県 | 黒石市 |
 | 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-004 | 金ケ崎町城内諏訪小路 | 岩手県 | 金ケ崎町 |
-| 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-005 | 村田町村田 | 宮城県 | 村田町 |
 | 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-006 | 横手市増田 | 秋田県 | 横手市 |
 | 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-007 | 仙北市角館 | 秋田県 | 仙北市 |
 | 文化庁「重要伝統的建造物群保存地区一覧」 | jyudenken-008 | 下郷町大内宿 | 福島県 | 下郷町 |
